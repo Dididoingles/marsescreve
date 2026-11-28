@@ -1,287 +1,462 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F3E8D2" />
+<!-- Metatags de Compartilhamento -->
+<meta property="og:title" content="Darwin reader">
+<meta property="og:description" content="Vocabulário através da descoberta.">
+<meta property="og:image" content="https://dididoingles.github.io/darwin/assets/dtag.png">
+<meta property="og:url" content="https://dididoingles.github.io/darwin/assets/dtag.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Darwin reader">
+<meta name="twitter:description" content="Vocabulário através da descoberta.">
+<meta name="twitter:image" content="https://dididoingles.github.io/darwin/assets/dtag.png">
 
-    <meta property="og:title" content="Mars Ajudante">
-    <meta property="og:description" content="Escreva misturando os idiomas, o mars te ajuda a traduzir.">
-    <meta property="og:image" content="https://dididoingles.github.io/marsescreve/assets/metaassist.png">
-    <meta property="og:url" content="https://dididoingles.github.io/marsescreve/">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mars ajudante">
-    <meta name="twitter:description" content="Escreva misturando os idiomas, o mars te ajuda a traduzir.">
-    <meta name="twitter:image" content="https://dididoingles.github.io/marsescreve/assets/metaassist.png">
-  
-    <link rel="icon" type="image/png" href="https://dididoingles.github.io/marsescreve/assets/favimars.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://dididoingles.github.io/marsescreve/assets/favimars180.png">
-    <title>Mars Assistant - Start</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&family=Shantell+Sans:wght@300;700&family=JetBrains+Mono:wght@200;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        html, body {
-            height: 100%;
-            width: 100%;
-            overflow: hidden; /* Prevents scrolling */
-            background-color: #fff8f8;
-            font-family: 'Poppins', sans-serif;
-            color: #352f2d;
-            line-height: 1.2;
-            letter-spacing: -2px;
-            position: relative; /* Anchor for absolute elements */
-        }
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="https://dididoingles.github.io/marsescreve/assets/ico.mars.png">
 
-        ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #f1f1f100; }
-::-webkit-scrollbar-thumb { background: #8b03032a; }
-::-webkit-scrollbar-thumb:hover { background: #cc0b0b21; }
+<!-- Ícone do atalho no iPhone/iPad (180×180) -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://dididoingles.github.io/marsescreve/assets/ico.mars.png">
+  <title>Start</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="https://dididoingles.github.io/marsescreve/assets/sherlock.mars.webp" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* =====================================================================
+       DARWIN — SPLASH (root index.html)
+       Standalone. Self-contained tokens.
+       ===================================================================== */
 
-        /* ==========================================
-           DESKTOP LAYOUT (Absolute Positioning)
-        ========================================== */
-        
-        .video-side {
-            position: absolute;
-            top: 50%;
-            left: 20%; 
-            transform: translate(-50%, -50%);
-            width: 55%; /* Increased width slightly to give the fade more room */
-            max-width: 750px;
-        }
+    :root {
+      --parchment: #ffffff;
+      --wheat: #ffffff;
+      --umber: #271418;
+      --driftwood: #756554;
+      --terracotta: #790202;
+      --terracotta-dark: #8A4A30;
+      --sand: #D6C4A3;
+      --sand-border: rgba(214, 196, 163, 0.7);
 
-        .video-wrapper {
-            width: 100%;
-            /* 1. Add padding so the mask has room to fade out */
-            padding: 40px; 
-            /* 2. Intensified fade: Solid until 40%, fully transparent by 95% */
-            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 95%);
-            mask-image: radial-gradient(ellipse at center, black 40%, transparent 95%);
-        }
+      --font-sans: 'Poppins', sans-serif;
+      --font-serif: 'Fraunces', serif;
 
-        .video-wrapper video {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 20px;
-        }
+      --transition-smooth: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-slow: 700ms cubic-bezier(0.16, 1, 0.3, 1);
 
-        .text-side {
-            position: absolute;
-            top: 50%;
-            right: 15%; 
-            transform: translateY(-50%);
-            width: 40%;
-            max-width: 600px;
-            display: flex;
-            flex-direction: column;
-        }
+      --letter-ms: 110ms;
+    }
 
-        /* Typography */
-        h1.title {
-            font-family: 'Shantell Sans', 'Poppins', sans-serif;
-            font-size: 3rem;
-            font-weight: 700;
-            color: #c20000;
-            white-space: nowrap;
-            margin-bottom: 20px;
-            line-height: 1.1;
-        }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        p.subtitle {
-            font-size: 1rem;
-            font-weight: 300;
-            color: #352f2d;
-            text-align: left;
-            margin-bottom: 40px;
-            text-wrap: pretty;
-            max-width: 90%;
-            line-height: 1.2;
-            letter-spacing: -1px;
-        }
+    html,
+    body {
+      height: 100%;
+    }
 
-        .notice {
-            font-size: 0.8rem;
-            font-weight: 300;
-            font-family: 'JetBrains Mono', monospace;
-            color: #9b9898;
-            line-height: 1.4;
-            background: #fff0f0;
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 4px solid #c20000;
-            text-wrap: pretty;
-            letter-spacing: -0.5px;
-        }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--parchment);
+      color: var(--umber);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-        .notice a {
-            color: #c20000;
-            font-weight: 700;
-            text-decoration: none;
-        }
+    /* ---------------------------------------------------------------------
+       LAYOUT
+       --------------------------------------------------------------------- */
+    .splash {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      max-width: 50rem;
+    }
 
-        .notice a:hover {
-            text-decoration: underline;
-        }
+    /* ---------------------------------------------------------------------
+       ILLUSTRATION — borderless, edges fade into the parchment.
+       Two techniques combined:
+         1. CSS mask-image: radial + linear gradients → soft edges on all sides.
+         2. A ::after overlay painted in the parchment color at very low
+            opacity acts as a subtle "haze" so the fade never looks like a
+            hard crop if the source image is bright.
+       No border. No border-radius. No box-shadow.
+       --------------------------------------------------------------------- */
+    .splash-figure {
+      position: relative;
+      width: 100%;
+      max-width: 22rem;
+      margin: 0 0 0rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity var(--transition-slow),
+        transform var(--transition-slow);
+      pointer-events: none;
+    }
 
-        .start-btn {
-            display: inline-block;
-            background-color: #c4251f;
-            color: #ffffff;
-            font-family: 'Shantell Sans', sans-serif;
-            font-weight: 700;
-            font-size: 1.1rem;
-            text-decoration: none;
-            padding: 16px 40px;
-            border-radius: 10px;
-            border: 2px solid #222222;
-            margin-top: 40px;
-            align-self: flex-start;
-            transition: transform 0.2s, background 0.2s;
-            letter-spacing: 0px;
-            box-shadow: 2px 3px 0 rgba(34,34,34,0.85);
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
-        }
+    .splash-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 38vh;
+      object-fit: contain;
 
-        .start-btn:hover {
-            background-color: #c00000;
-            transform: translateY(2px) translateX(2px);
-            box-shadow: 1px 2px 0 rgba(34,34,34,0.85);
-        }
+      /* Reserve the image's space before it decodes, so the layout
+         never shifts when bytes arrive (prevents the cold-cache "slice"). */
+      aspect-ratio: 4 / 3;
 
-        .start-btn:active { 
-            transform: translateY(3px) translateX(2px);
-            box-shadow: 0px 0px 0 rgba(34,34,34,0.85);
-        }
+      /* The mask fades every edge of the image rectangle into transparency,
+         so the illustration appears to dissolve into the parchment. */
+      -webkit-mask-image: radial-gradient(
+        ellipse 75% 75% at 50% 50%,
+        #000 55%,
+        rgba(0, 0, 0, 0.85) 72%,
+        rgba(0, 0, 0, 0.4) 88%,
+        transparent 100%
+      );
+      mask-image: radial-gradient(
+        ellipse 75% 75% at 50% 50%,
+        #000 55%,
+        rgba(0, 0, 0, 0.85) 72%,
+        rgba(0, 0, 0, 0.4) 88%,
+        transparent 100%
+      );
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+    }
 
-        /* Cascade Animation */
-        @keyframes smoothLoad {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    /* Optional: a very soft parchment haze over the image so the
+       dissolve matches the background tone even on bright illustrations. */
+    .splash-figure::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--parchment);
+      opacity: 0.06;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(
+        ellipse 75% 75% at 50% 50%,
+        transparent 55%,
+        #000 100%
+      );
+      mask-image: radial-gradient(
+        ellipse 75% 75% at 50% 50%,
+        transparent 55%,
+        #000 100%
+      );
+    }
 
-        h1.title { animation: smoothLoad 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
-        p.subtitle { animation: smoothLoad 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both; }
-        .notice { animation: smoothLoad 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both; }
-        .start-btn { animation: smoothLoad 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both; }
+    body.is-ready .splash-figure {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition-delay: 120ms;
+    }
 
-        /* ==========================================
-           MOBILE & TABLET LAYOUT (Absolute Positioning)
-        ========================================== */
-        @media (max-width: 1024px) {
-            html, body {
-                overflow: auto; 
-            }
+    /* ---------------------------------------------------------------------
+       WORDMARK
+       --------------------------------------------------------------------- */
+    .splash-wordmark {
+      font-family: var(--font-serif);
+      font-size: clamp(3.25rem, 12vw, 5.5rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--umber);
+      font-variation-settings: 'SOFT' 65;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+      user-select: none;
+    }
 
-            .video-side {
-                position: relative;
-                top: auto;
-                left: auto;
-                transform: none;
-                width: 100%;
-                margin: 50px auto 0 auto;
-                padding: 0 20px;
-            }
+    .splash-wordmark .letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.18em);
+      animation: letter-in 520ms var(--transition-smooth) forwards;
+      animation-delay: calc(var(--i) * var(--letter-ms));
+    }
 
-            .video-wrapper {
-                max-width: 450px; 
-                margin: 0 auto;
-                padding: 0px; /* Smaller padding for mobile */
-                /* Intensified fade for mobile */
-                -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 95%);
-                mask-image: radial-gradient(ellipse at center, black 40%, transparent 95%);
-            }
+    @keyframes letter-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-            .text-side {
-                position: relative;
-                top: auto;
-                right: auto;
-                transform: none;
-                width: 100%;
-                max-width: 100%;
-                padding: 0 24px;
-                margin-top: 10px; 
-                align-items: center;
-                text-align: center;
-            }
+    /* ---------------------------------------------------------------------
+       TAGLINE
+       --------------------------------------------------------------------- */
+    .splash-tagline {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      color: var(--terracotta);
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity var(--transition-slow),
+        transform var(--transition-slow);
+      margin-bottom: 2.25rem;
+    }
 
-            h1.title {
-                font-size: 2.5rem;
-                white-space: normal;
-                margin-bottom: 15px;
-                text-align: center;
-            }
+    body.is-ready .splash-tagline {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-            p.subtitle {
-                font-size: 0.9rem;
-                max-width: 100%;
-                text-align: center;
-                margin-bottom: 25px;
-            }
+    /* ---------------------------------------------------------------------
+       BUTTON — with shine sweep on hover.
+       The shine is a ::before pseudo-element that holds a diagonal
+       linear-gradient band. It sits off-screen left by default and
+       sweeps across to the right when :hover (or :focus-visible) fires.
+       --------------------------------------------------------------------- */
+    .splash-cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--parchment);
+      background-color: var(--terracotta);
+      border: 1px solid var(--terracotta);
+      border-radius: 0.75rem;
+      text-decoration: none;
+      cursor: pointer;
+      overflow: hidden;       /* clip the shine band inside the button */
+      isolation: isolate;      /* keep ::before stacking clean */
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity var(--transition-slow),
+        transform var(--transition-slow),
+        background-color var(--transition-smooth),
+        border-color var(--transition-smooth);
+    }
 
-            .notice {
-                font-size: 0.7rem;
-                text-align: left;
-                width: 100%;
-            }
+    /* The shine band — parked off to the left, invisible until hover. */
+    .splash-cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      bottom: -50%;
+      left: -60%;
+      width: 45%;
+      background: linear-gradient(
+        100deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 45%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0.28) 55%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-18deg);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+    }
 
-            .start-btn {
-                width: 100%;
-                text-align: center;
-                margin-top: 25px;
-                align-self: center;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            h1.title { font-size: 2.2rem; }
-        }
-    </style>
+    /* Content stays above the shine. */
+    .splash-cta > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Text node fallback (if the label is not wrapped): push the
+       whole element's inline flow above the pseudo-element by z-index
+       on the element itself and isolating the stacking context. */
+    .splash-cta {
+      z-index: 0;
+    }
+
+    body.is-ready .splash-cta {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 220ms;
+    }
+
+    .splash-cta:hover,
+    .splash-cta:focus-visible {
+      background-color: #c00000;
+      border-color: #c00000;
+    }
+
+    /* Trigger the sweep on hover and on keyboard focus. */
+    .splash-cta:hover::before,
+    .splash-cta:focus-visible::before {
+      animation: shine-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+    }
+
+    @keyframes shine-sweep {
+      0% {
+        left: -60%;
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        left: 115%;
+        opacity: 1;
+      }
+    }
+
+    .splash-cta:focus-visible {
+      outline: 2px solid var(--umber);
+      outline-offset: 3px;
+    }
+
+    .splash-cta svg {
+      width: 0.9rem;
+      height: 0.9rem;
+    }
+
+    /* ---------------------------------------------------------------------
+       REDUCED MOTION
+       --------------------------------------------------------------------- */
+    @media (prefers-reduced-motion: reduce) {
+      .splash-wordmark .letter {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .splash-figure,
+      .splash-tagline,
+      .splash-cta {
+        transition-duration: 200ms;
+      }
+      .splash-cta:hover::before,
+      .splash-cta:focus-visible::before {
+        animation: none;
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       SMALL SCREENS
+       --------------------------------------------------------------------- */
+    @media (max-width: 380px) {
+      .splash-figure { max-width: 17rem; margin-bottom: 1.25rem; }
+      .splash-tagline { margin-bottom: 1.75rem; }
+      .splash-cta { padding: 0.75rem 1.3rem; font-size: 0.85rem; }
+    }
+
+    @media (min-height: 800px) {
+      .splash-figure { max-width: 24rem; }
+    }
+  </style>
 </head>
 <body>
+  <main class="splash" aria-label="Bem-vindo">
+    <figure class="splash-figure" id="splashFigure">
+      <img src="https://dididoingles.github.io/marsescreve/assets/sherlock.mars.webp" alt="" width="500" height="600" decoding="async" />
+    </figure>
 
-    <!-- Video -->
-    <div class="video-side">
-        <div class="video-wrapper">
-            <video 
-                src="https://dididoingles.github.io/lab/assets/sherlockmars2.mp4" 
-                autoplay 
-                muted 
-                playsinline 
-                disablepictureinpicture 
-                controlsList="nodownload noplaybackrate"
-                id="splashVideo">
-            </video>
-        </div>
-    </div>
+    <h1 class="splash-wordmark" id="splashWordmark" aria-label="Ajudante"></h1>
+    <p class="splash-tagline">/Mars.assistant/</p>
 
-    <!-- Text Content -->
-    <div class="text-side">
-        <h1 class="title">Mars Assistant</h1>
-        
-        <p class="subtitle">
-            Escreva em inglês o que você sabe; para o que não souber, basta escrever em português, e o Mars encontra a melhor tradução para o contexto.
-        </p>
+    <p class="splash-tagline">Escreva misturando os idiomas, o Mars te ajuda a traduzir.</p>
 
-        <div class="notice">
-            Observação: esta ferramenta utiliza IA para reconstruir o sentido e o <a href="https://languagetool.org" target="_blank">Language Tool</a> para verificar a ortografia. Recomendamos o uso no computador; a versão para dispositivos móveis ainda está em fase de testes.
-        </div>
+    <a class="splash-cta" id="splashCta" href="english/">
+      <span>Começar a usar</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+  </main>
 
-        <a href="english/" class="start-btn">Começar a escrever</a>
-    </div>
+  <script>
+    (function () {
+      const word = 'Ajudante.';
+      const wordmark = document.getElementById('splashWordmark');
+      const figure = document.getElementById('splashFigure');
+      const figureImg = figure ? figure.querySelector('img') : null;
+      const LETTER_MS = 110;
+      const LETTER_ANIM = 520;
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const video = document.getElementById('splashVideo');
-            if (video) {
-                video.play().catch(error => {
-                    console.log("Autoplay was prevented by the browser:", error);
-                });
-            }
-        });
-    </script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) {
+        wordmark.textContent = word;
+        document.body.classList.add('is-ready');
+        return;
+      }
+
+      word.split('').forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.className = 'letter';
+        span.textContent = ch;
+        span.style.setProperty('--i', i);
+        wordmark.appendChild(span);
+      });
+
+      const typeDuration = (word.length - 1) * LETTER_MS + LETTER_ANIM;
+
+      // Gate the reveal on the image being ready to paint.
+      // Whichever finishes last (typing OR image decode) triggers is-ready,
+      // so the fade never runs on a half-decoded bitmap on a cold cache.
+      const imageReady = new Promise((resolve) => {
+        if (!figureImg) return resolve();
+
+        // Warm cache: already decoded and paintable.
+        if (figureImg.complete && figureImg.naturalWidth > 0) {
+          resolve();
+          return;
+        }
+
+        const onError = () => {
+          // Missing / broken image: hide the whole figure so no
+          // browser broken-image glyph ever appears. Reveal proceeds.
+          if (figure) figure.setAttribute('hidden', '');
+          resolve();
+        };
+
+        figureImg.addEventListener('load', () => resolve(), { once: true });
+        figureImg.addEventListener('error', onError, { once: true });
+
+        // decode() gives us a stronger guarantee (fully decoded, not just
+        // bytes downloaded). Falls back to the load event where unsupported.
+        if (typeof figureImg.decode === 'function') {
+          figureImg.decode().then(() => resolve()).catch(() => resolve());
+        }
+      });
+
+      const typeReady = new Promise((resolve) => {
+        window.setTimeout(resolve, typeDuration);
+      });
+
+      Promise.all([typeReady, imageReady]).then(() => {
+        document.body.classList.add('is-ready');
+      });
+    })();
+  </script>
 </body>
 </html>
